@@ -106,6 +106,17 @@
       const track = $('.track'), bar = $('.work__bar i');
       gsap.to(track, { x: () => -(track.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '.work', start: 'top top', end: () => '+=' + track.scrollWidth, pin: true, scrub: 1, invalidateOnRefresh: true, onUpdate: (s) => (bar.style.transform = `scaleX(${s.progress})`) } });
     });
+    // mobile stack rows reveal on scroll (replaces desktop hover)
+    gsap.matchMedia().add('(max-width: 820px), (hover: none)', () => {
+      $$('.stack .row').forEach((row) => {
+        ScrollTrigger.create({
+          trigger: row,
+          start: 'top 65%',
+          end: 'bottom 35%',
+          onToggle: (st) => row.classList.toggle('is-on', st.isActive)
+        });
+      });
+    });
   }
 
   // project images: if one can't load, show a styled placeholder instead of a broken icon
